@@ -1,40 +1,40 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BorderGlow from "./components/BorderGlow";
 
+const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 const aigcCollection = [
-  { id: "01", src: "/assets/aigc-collection/01.mp4", poster: "/assets/aigc-collection/01.jpg", label: "AIGC 动态影像 01" },
-  { id: "02", src: "/assets/aigc-collection/02.mp4", poster: "/assets/aigc-collection/02.jpg", label: "AIGC 动态影像 02" },
-  { id: "03", src: "/assets/aigc-collection/03.mp4", poster: "/assets/aigc-collection/03.jpg", label: "AIGC 动态影像 03" },
-  { id: "04", src: "/assets/aigc-collection/04.mp4", poster: "/assets/aigc-collection/04.jpg", label: "AIGC 动态影像 04" },
-  { id: "05", src: "/assets/aigc-collection/05.mp4", poster: "/assets/aigc-collection/05.jpg", label: "AIGC 动态影像 05" },
+  { id: "01", src: assetUrl("assets/aigc-collection/01.mp4"), poster: assetUrl("assets/aigc-collection/01.jpg"), label: "AIGC 动态影像 01" },
+  { id: "02", src: assetUrl("assets/aigc-collection/02.mp4"), poster: assetUrl("assets/aigc-collection/02.jpg"), label: "AIGC 动态影像 02" },
+  { id: "03", src: assetUrl("assets/aigc-collection/03.mp4"), poster: assetUrl("assets/aigc-collection/03.jpg"), label: "AIGC 动态影像 03" },
+  { id: "04", src: assetUrl("assets/aigc-collection/04.mp4"), poster: assetUrl("assets/aigc-collection/04.jpg"), label: "AIGC 动态影像 04" },
+  { id: "05", src: assetUrl("assets/aigc-collection/05.mp4"), poster: assetUrl("assets/aigc-collection/05.jpg"), label: "AIGC 动态影像 05" },
 ];
 
 const conceptCollection = Array.from({ length: 20 }, (_, index) => {
   const id = String(index + 1).padStart(2, "0");
   return {
     id,
-    src: `/assets/concept-collection/${id}.webp`,
+    src: assetUrl(`assets/concept-collection/${id}.webp`),
     label: `角色与场景概念作品 ${id}`,
   };
 });
 
 const beishiVlogCollection = [
-  { id: "01", src: "/assets/beishi-vlog/01.mp4", poster: "/assets/beishi-vlog/01.jpg", label: "贝氏品牌 VLOG 01" },
-  { id: "02", src: "/assets/beishi-vlog/02.mp4", poster: "/assets/beishi-vlog/02.jpg", label: "贝氏品牌 VLOG 02" },
-  { id: "03", src: "/assets/beishi-vlog/03.mp4", poster: "/assets/beishi-vlog/03.jpg", label: "贝氏品牌 VLOG 03" },
-  { id: "04", src: "/assets/beishi-vlog/04.mp4", poster: "/assets/beishi-vlog/04.jpg", label: "贝氏品牌 VLOG 04" },
+  { id: "01", src: assetUrl("assets/beishi-vlog/01.mp4"), poster: assetUrl("assets/beishi-vlog/01.jpg"), label: "贝氏品牌 VLOG 01" },
+  { id: "02", src: assetUrl("assets/beishi-vlog/02.mp4"), poster: assetUrl("assets/beishi-vlog/02.jpg"), label: "贝氏品牌 VLOG 02" },
+  { id: "03", src: assetUrl("assets/beishi-vlog/03.mp4"), poster: assetUrl("assets/beishi-vlog/03.jpg"), label: "贝氏品牌 VLOG 03" },
+  { id: "04", src: assetUrl("assets/beishi-vlog/04.mp4"), poster: assetUrl("assets/beishi-vlog/04.jpg"), label: "贝氏品牌 VLOG 04" },
 ];
 
 const foodContentCollection = Array.from({ length: 8 }, (_, index) => {
   const id = String(index + 1).padStart(2, "0");
   return {
     id,
-    src: `/assets/food-content/${id}.mp4`,
-    poster: `/assets/food-content/${id}.jpg`,
+    src: assetUrl(`assets/food-content/${id}.mp4`),
+    poster: assetUrl(`assets/food-content/${id}.jpg`),
     label: `食品品类内容 ${id}`,
   };
 });
@@ -416,10 +416,10 @@ export default function Home() {
           loop
           playsInline
           preload="auto"
-          poster="/assets/hero-showreel-poster.jpg"
+          poster={assetUrl("assets/hero-showreel-poster.jpg")}
           aria-hidden="true"
         >
-          <source src="/assets/hero-showreel.mp4" type="video/mp4" />
+          <source src={assetUrl("assets/hero-showreel.mp4")} type="video/mp4" />
         </video>
         <div className="cinematic-shade" />
         <div className="cinematic-grid" />
@@ -489,7 +489,7 @@ export default function Home() {
               <div className="about-orbit orbit-outer" />
               <div className="about-orbit orbit-inner" />
               <div className="about-portrait-disc">
-                <img src="/assets/about-portrait-natural.webp" alt="陈燕赐个人头像" loading="lazy" decoding="async" />
+                <img src={assetUrl("assets/about-portrait-natural.webp")} alt="陈燕赐个人头像" loading="lazy" decoding="async" />
               </div>
               <div className="about-now"><strong>NOW</strong><span>开放合作 / 求职中</span></div>
               <div className="about-location"><span>25</span><i />XIAMEN</div>
@@ -589,27 +589,27 @@ export default function Home() {
                     >
                       <div className="case-media" aria-hidden="true">
                         {project.visual === "showreel" && (
-                          <img className="case-cover-image" src="/assets/aigc-collection/01.jpg" alt="" loading="lazy" decoding="async" />
+                          <img className="case-cover-image" src={assetUrl("assets/aigc-collection/01.jpg")} alt="" loading="lazy" decoding="async" />
                         )}
                         {project.visual === "ambient" && (
-                          <img className="case-cover-image" src="/assets/hero-showreel-poster.jpg" alt="" loading="lazy" decoding="async" />
+                          <img className="case-cover-image" src={assetUrl("assets/hero-showreel-poster.jpg")} alt="" loading="lazy" decoding="async" />
                         )}
                         {project.visual === "concept-gallery" && (
-                          <img className="case-cover-image" src="/assets/concept-collection/14.webp" alt="" loading="lazy" decoding="async" />
+                          <img className="case-cover-image" src={assetUrl("assets/concept-collection/14.webp")} alt="" loading="lazy" decoding="async" />
                         )}
                         {project.visual === "brand-vlog" && (
                           <div className="vlog-preview-grid">
-                            <img src="/assets/beishi-vlog/02.jpg" alt="" loading="lazy" decoding="async" />
-                            <img src="/assets/beishi-vlog/01.jpg" alt="" loading="lazy" decoding="async" />
-                            <img src="/assets/beishi-vlog/03.jpg" alt="" loading="lazy" decoding="async" />
+                            <img src={assetUrl("assets/beishi-vlog/02.jpg")} alt="" loading="lazy" decoding="async" />
+                            <img src={assetUrl("assets/beishi-vlog/01.jpg")} alt="" loading="lazy" decoding="async" />
+                            <img src={assetUrl("assets/beishi-vlog/03.jpg")} alt="" loading="lazy" decoding="async" />
                           </div>
                         )}
                         {project.visual === "food-matrix" && (
                           <div className="food-preview-grid">
-                            <img src="/assets/food-content/01.jpg" alt="" loading="lazy" decoding="async" />
-                            <img src="/assets/food-content/02.jpg" alt="" loading="lazy" decoding="async" />
-                            <img src="/assets/food-content/03.jpg" alt="" loading="lazy" decoding="async" />
-                            <img src="/assets/food-content/04.jpg" alt="" loading="lazy" decoding="async" />
+                            <img src={assetUrl("assets/food-content/01.jpg")} alt="" loading="lazy" decoding="async" />
+                            <img src={assetUrl("assets/food-content/02.jpg")} alt="" loading="lazy" decoding="async" />
+                            <img src={assetUrl("assets/food-content/03.jpg")} alt="" loading="lazy" decoding="async" />
+                            <img src={assetUrl("assets/food-content/04.jpg")} alt="" loading="lazy" decoding="async" />
                           </div>
                         )}
                         {project.visual === "metric" && (
